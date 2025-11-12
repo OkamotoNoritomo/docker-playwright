@@ -1,15 +1,28 @@
 {
-  "name": "playwrite-compare",
+  "name": "docker-playwright",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "playwright.config.js",
+  "directories": {
+    "test": "tests"
+  },
+  "dependencies": {
+    "playwright": "^1.56.0",
+    "playwright-core": "^1.56.0"
+  },
+  "devDependencies": {},
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OkamotoNoritomo/docker-playwright.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "devDependencies": {
-    "@playwright/test": "^1.56.0"
-  }
+  "bugs": {
+    "url": "https://github.com/OkamotoNoritomo/docker-playwright/issues"
+  },
+  "homepage": "https://github.com/OkamotoNoritomo/docker-playwright#readme"
 }

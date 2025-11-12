@@ -1,36 +1,17 @@
 // playwright.config.js
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  timeout: 60 * 1000,
-  fullyParallel: true,
-  reporter: 'html',
-
-  use: {
-    headless: true,
-    viewport: { width: 1280, height: 900 },
-    locale: 'ja-JP',
-    timezoneId: 'Asia/Tokyo',
-    colorScheme: 'light',
-    deviceScaleFactor: 1,
+  expect: {
+    toMatchSnapshot: { maxDiffPixelRatio: 0.01 },
   },
-
-  snapshotPathTemplate: '{testDir}/__snapshots__/{testFilePath}/{arg}-{platform}.png',
-
+  use: { locale: 'ja-JP',},
+  workers: 2,
   projects: [
-    {
-      name: 'prod',
-      use: { baseURL: 'https://spaia.jp/basketball/bleague/' },
-    },
-    {
-      name: 'staging',
-      use: { baseURL: 'http://staging.spaia.jp/basketball/bleague/' },
-    },
-    {
-      name: 'b1',
-      use: { baseURL: 'https://spaia.jp/basketball/bleague/b1' },
-    },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'Safari', use: { ...devices['Desktop Safari'] } },
+//    { name: 'iPhone 14 Safari', use: { ...devices['iPhone 14'] } },
   ],
 });
 

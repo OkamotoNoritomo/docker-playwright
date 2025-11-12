@@ -1,0 +1,35 @@
+{
+  "sets": [
+    {
+      "name": "prod vs local",
+      "base": {
+        "prod": "https://spaia.jp/football/jleague/",
+        "local": "http://host.docker.internal:3000/football/jleague/"
+      },
+      "paths": [
+        "",
+        "j1",
+        "j2",
+        "j2/schedule",
+        "j1/schedule",
+        "j2/ranks",
+        "j1/ranks",
+        "j2/ranking/player",
+        "j1/ranking/player",
+        "j2/stats",
+        "j1/stats",
+        "j2/teams",
+        "j1/teams",
+        "j2/players",
+        "j1/players",
+        "j2/ranking/team",
+        "team/86/schedule",
+        "team/86/stats",
+        "team/86/players",
+        "team/86/profile",
+        "team/player/1601724",
+        "j2/game/2025102601/report"
+      ]
+    }
+  ]
+}
